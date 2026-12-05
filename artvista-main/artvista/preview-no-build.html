@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ArtVista | Online Art Gallery</title>
+<style>
+:root{--bg:#f7f6fb;--card:#fff;--ink:#1c1b22;--mut:#6b6a7a;--line:#e3e0ee;--pri:#7c3aed;--soft:#f0e9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0e14;--card:#1a1823;--ink:#efedf7;--mut:#9a98ab;--line:#2e2b3d;--soft:#2a2144}}
+:root[data-theme=dark]{--bg:#0f0e14;--card:#1a1823;--ink:#efedf7;--mut:#9a98ab;--line:#2e2b3d;--soft:#2a2144}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 5%;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-size:27px;font-weight:700;color:var(--pri);text-decoration:none}
+.links{display:flex;gap:16px}.links a{text-decoration:none;padding:6px 2px}.links a.active{color:var(--pri);border-bottom:2px solid var(--pri)}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;text-decoration:none;background:var(--pri);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.wide{width:100%}
+.chip{background:var(--soft);padding:7px 12px;border-radius:20px;font-size:14px}
+.hero{padding:70px 7%;color:#fff;background:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#ec4899)}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;max-width:680px;margin-bottom:14px}.hero p{font-size:19px;margin-bottom:20px;max-width:560px}
+.sec{padding:48px 7%}.sec h2{font-size:32px;margin-bottom:18px}.narrow{max-width:520px;margin:auto}.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--card);padding:12px 12px 16px;border:1px solid var(--line);border-radius:6px;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 14px 26px #0002}
+.card h3{margin:12px 0 2px}.thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.mut{color:var(--mut);font-size:14px}.price{color:var(--pri);font-weight:700;font-size:18px}
+.big{font:700 30px Georgia,serif;color:var(--pri);margin:8px 0}.big small{font:14px sans-serif;color:var(--mut)}
+.tag{background:var(--soft);padding:3px 9px;border-radius:20px;font-size:12px}.tag.live{background:#dcfce7;color:#166534}.tag.sold{background:#fee2e2;color:#b91c1c}
+input,select{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--card);width:100%}.row input,.row select{flex:1;min-width:140px}
+form{display:grid;gap:12px}.err{color:#dc2626;font-size:14px}.ok{color:#16a34a;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.role{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:26px;text-decoration:none;display:block}.role:hover{border-color:var(--pri)}.role h3{font-size:24px;margin-bottom:6px}.role .em{font-size:38px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{background:var(--soft);padding:12px;border-radius:9px}.pick .on{background:var(--pri);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.hist{list-style:none;margin-top:8px}.hist li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}.stats div{background:var(--soft);padding:16px;border-radius:12px;text-align:center}.stats b{display:block;color:var(--pri);font:700 24px Georgia,serif}
+.wk{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.wk>div:nth-child(2){flex:1;min-width:0}.mini{width:84px;flex:none}
+.sm{padding:6px 10px;font-size:13px;border-radius:7px;background:var(--soft);margin:4px 4px 0 0}
+.n404{font:700 110px Georgia,serif;color:var(--pri)}
+footer{text-align:center;padding:30px;color:var(--mut)}
+@media(max-width:760px){.two,.roles{grid-template-columns:1fr}.links{order:3;width:100%;overflow:auto}}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@remix-run/router@1.21.0/dist/router.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-router@6.28.0/dist/umd/react-router.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-router-dom@6.28.0/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* Same React concepts as the Vite project, written with htm (JSX-like templates) so it runs with no build step:
+   1 Component rendering · 2 useState · 3 Props · 4 react-router-dom (MemoryRouter, Routes, NavLink, useParams, useNavigate, Navigate, 404) */
+const {useState,useEffect}=React;
+const {MemoryRouter,Routes,Route,NavLink,Link,useParams,useNavigate,Navigate}=ReactRouterDOM;
+const html=htm.bind(React.createElement);
+const CATS=['Painting','Digital Art','Photography','Abstract','Sculpture','Traditional Art'];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const top=a=>a.bids.length?Math.max(...a.bids.map(b=>b.amt)):a.price;
+const SEED_ART=[
+ {id:1,title:'Monsoon Reverie',artist:'Priya Mehta',category:'Digital Art',mode:'fixed',price:14500,bids:[],colors:['#7c3aed','#06b6d4','#f472b6']},
+ {id:2,title:'Ocean Serenity',artist:'Rahul Sharma',category:'Painting',mode:'bid',price:18000,bids:[{who:'Meera K.',amt:19000}],colors:['#0ea5e9','#1e3a8a','#99f6e4']},
+ {id:3,title:'Amber Circuit',artist:'Kabir Nair',category:'Abstract',mode:'fixed',price:9800,bids:[],colors:['#f59e0b','#b45309','#fde68a']},
+ {id:4,title:'Midnight Hills',artist:'Ananya Rao',category:'Painting',mode:'bid',price:22000,bids:[],colors:['#312e81','#7c3aed','#fb7185']},
+ {id:5,title:'Lotus Static',artist:'Priya Mehta',category:'Digital Art',mode:'fixed',price:7600,bids:[],colors:['#ec4899','#14b8a6','#fef08a']},
+ {id:6,title:'Echo Garden',artist:'Kabir Nair',category:'Traditional Art',mode:'fixed',price:11200,bids:[],colors:['#16a34a','#064e3b','#bef264']}];
+const SEED_USERS=[{name:'Demo User',email:'user@art.com',password:'1234',role:'user'},{name:'Demo Admin',email:'admin@art.com',password:'1234',role:'admin'}];
+
+/* state that survives refresh (useState + useEffect) */
+function usePersist(key,init){
+  const [v,setV]=useState(()=>{try{const s=localStorage.getItem(key);return s?JSON.parse(s):init}catch(e){return init}});
+  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}},[key,v]);
+  return [v,setV];
+}
+
+/* ===== PROPS: reusable components ===== */
+const Button=({label,onClick,variant='',type='button'})=>html`<button type=${type} className=${'btn '+variant} onClick=${onClick}>${label}</button>`;
+const ArtThumb=({art})=>{
+  if(art.image)return html`<img className="thumb" src=${art.image} alt=${art.title}/>`;
+  const [a,b,c]=art.colors||['#7c3aed','#06b6d4','#f472b6'];
+  return html`<div className="thumb" role="img" aria-label=${art.title} style=${{background:`radial-gradient(circle at 25% 30%,${a},transparent 55%),radial-gradient(circle at 75% 70%,${c},transparent 50%),linear-gradient(135deg,${b},${a})`}}/>`;
+};
+/* COMPONENT RENDERING: output depends on the data (like Pass/Fail) */
+const Status=({art})=>art.soldTo?html`<span className="tag sold">Sold</span>`:art.mode==='bid'?html`<span className="tag live">Auction</span>`:html`<span className="tag">Buy now</span>`;
+const ArtCard=({art,onAdd})=>html`<div className="card">
+  <${Link} to=${'/art/'+art.id}><${ArtThumb} art=${art}/><//>
+  <h3>${art.title}</h3><p className="mut">${art.artist} · ${art.category}</p>
+  <div className="row between"><span className="price">${art.mode==='bid'?'Bid ':''}${inr(top(art))}</span><${Status} art=${art}/></div>
+  <div className="row"><${Link} className="btn ghost" to=${'/art/'+art.id}>View<//>${art.mode==='fixed'&&!art.soldTo&&html`<${Button} label="Add to cart" onClick=${()=>onAdd(art.id)}/>`}</div></div>`;
+
+/* ===== ROUTING: navbar with NavLink ===== */
+const Navbar=({user,cartCount,onTheme,onLogout})=>{
+  const cls=({isActive})=>isActive?'active':'';
+  return html`<nav className="nav">
+    <${Link} to="/" className="logo">ArtVista<//>
+    <div className="links">
+      <${NavLink} to="/" end className=${cls}>Home<//><${NavLink} to="/gallery" className=${cls}>Gallery<//>
+      <${NavLink} to="/dashboard" className=${cls}>${user?(user.role==='admin'?'Admin studio':'My collection'):'Dashboard'}<//>
+      <${NavLink} to="/cart" className=${cls}>Cart (${cartCount})<//></div>
+    <div className="row"><${Button} label="Theme" variant="ghost" onClick=${onTheme}/>
+      ${user?html`<span className="chip">${user.name} · ${user.role}</span><${Button} label="Logout" variant="ghost" onClick=${onLogout}/>`
+            :html`<${NavLink} to="/login" className="btn ghost">Login<//><${NavLink} to="/signup" className="btn">Sign up<//>`}</div></nav>`;
+};
+
+/* ===== BidBox: counter-style state ===== */
+const BidBox=({art,onBid})=>{
+  const min=top(art)+(art.bids.length?100:0);
+  const [amt,setAmt]=useState(min);
+  return html`<div className="box"><p className="mut">Current bid</p><div className="big">${inr(top(art))}</div>
+    <div className="row"><${Button} label="−" variant="ghost" onClick=${()=>setAmt(v=>Math.max(min,v-500))}/>
+      <input type="number" value=${amt} onChange=${e=>setAmt(+e.target.value)} aria-label="Your bid"/>
+      <${Button} label="+" variant="ghost" onClick=${()=>setAmt(v=>v+500)}/></div>
+    <${Button} label=${'Place bid of '+inr(amt)} onClick=${()=>onBid(art.id,amt)}/>
+    <ul className="hist">${art.bids.slice().reverse().map((b,i)=>html`<li key=${i}><span>${b.who}</span><b>${inr(b.amt)}</b></li>`)}</ul></div>`;
+};
+
+/* ===== PAGES ===== */
+const Home=({user,art,onAdd})=>html`<div>
+  <section className="hero"><h1>Discover art that speaks to you</h1>
+    ${user?html`<p>Welcome back, <b>${user.name}</b>. Your ${user.role==='admin'?'studio':'collection'} is waiting.</p>`:html`<p>Buy and bid on original art, or open an admin account and sell your own.</p>`}
+    <div className="row"><${Link} className="btn" style=${{background:'#fff',color:'#4c1d95'}} to="/gallery">Explore art<//></div></section>
+  ${!user&&html`<section className="sec"><h2>Join ArtVista</h2><div className="roles">
+    <${Link} className="role" to="/signup/user"><div className="em">🖼</div><h3>Sign up as User</h3><p className="mut">Browse the exhibition, buy artworks and bid in auctions.</p><//>
+    <${Link} className="role" to="/signup/admin"><div className="em">🎨</div><h3>Sign up as Admin (Artist)</h3><p className="mut">Upload digital art, name it, set a fixed, random or bid price.</p><//></div></section>`}
+  <section className="sec"><h2>Featured works</h2><div className="grid">${art.slice(0,3).map(a=>html`<${ArtCard} key=${a.id} art=${a} onAdd=${onAdd}/>`)}</div></section></div>`;
+
+const Gallery=({art,onAdd})=>{
+  const [q,setQ]=useState(''),[cat,setCat]=useState('All'),[type,setType]=useState('all');
+  const list=art.filter(a=>(a.title+a.artist).toLowerCase().includes(q.toLowerCase())&&(cat==='All'||a.category===cat)&&(type==='all'||a.mode===type));
+  return html`<section className="sec"><h2>Explore the exhibition</h2>
+    <div className="row wrap"><input placeholder="Search title or artist…" value=${q} onChange=${e=>setQ(e.target.value)} aria-label="Search"/>
+      <select value=${cat} onChange=${e=>setCat(e.target.value)} aria-label="Category"><option>All</option>${CATS.map(c=>html`<option key=${c}>${c}</option>`)}</select>
+      <select value=${type} onChange=${e=>setType(e.target.value)} aria-label="Sale type"><option value="all">Buy now and auctions</option><option value="fixed">Buy now</option><option value="bid">Auctions</option></select></div>
+    ${list.length?html`<div className="grid">${list.map(a=>html`<${ArtCard} key=${a.id} art=${a} onAdd=${onAdd}/>`)}</div>`:html`<p className="mut">No artwork matches your search.</p>`}</section>`;
+};
+
+/* ROUTING: useParams reads :id from /art/:id */
+const ArtDetails=({art,user,onAdd,onBid})=>{
+  const {id}=useParams(),nav=useNavigate(),a=art.find(x=>x.id===Number(id));
+  if(!a)return html`<${NotFound} message="That artwork doesn’t exist."/>`;
+  const guard=fn=>(...p)=>user?fn(...p):nav('/login');
+  return html`<section className="sec two"><${ArtThumb} art=${a}/><div><h2>${a.title}</h2><p className="mut">by ${a.artist} · ${a.category}</p><${Status} art=${a}/>
+    ${a.soldTo?html`<p className="big">Sold to ${a.soldTo} for ${inr(top(a))}</p>`
+     :a.mode==='bid'?html`<${BidBox} key=${top(a)} art=${a} onBid=${guard(onBid)}/>`
+     :html`<div className="big">${inr(a.price)}${a.rnd&&html` <small>surprise price</small>`}</div><${Button} label="Add to cart" onClick=${()=>guard(onAdd)(a.id)}/>`}
+    <p style=${{marginTop:14}}><${Button} label="← Back" variant="ghost" onClick=${()=>nav(-1)}/></p></div></section>`;
+};
+
+/* ===== SIGN UP: choose User or Admin first, then fill the form (route /signup/:role) ===== */
+const SignupChoice=()=>html`<section className="sec narrow"><h2>Create your account</h2><div className="roles" style=${{gridTemplateColumns:'1fr'}}>
+  <${Link} className="role" to="/signup/user"><div className="em">🖼</div><h3>User</h3><p className="mut">Buy artworks and bid in live auctions.</p><//>
+  <${Link} className="role" to="/signup/admin"><div className="em">🎨</div><h3>Admin (Artist)</h3><p className="mut">Upload your art and manage sales from the studio.</p><//></div>
+  <p className="mut" style=${{marginTop:14}}>Already registered? <${Link} to="/login">Login<//></p></section>`;
+
+const Signup=({onSignup})=>{
+  const {role}=useParams(),nav=useNavigate();
+  const [f,setF]=useState({name:'',email:'',password:'',confirm:''}),[err,setErr]=useState('');
+  if(role!=='user'&&role!=='admin')return html`<${NotFound} message="Unknown account type."/>`;
+  const set=k=>e=>setF({...f,[k]:e.target.value});
+  const submit=e=>{e.preventDefault();
+    if(f.password.length<4)return setErr('Password needs at least 4 characters.');
+    if(f.password!==f.confirm)return setErr('Passwords do not match.');
+    if(onSignup({name:f.name.trim(),email:f.email.trim().toLowerCase(),password:f.password,role})==='exists')return setErr('That email is already registered.');
+    nav('/dashboard');};
+  const admin=role==='admin';
+  return html`<section className="sec narrow"><h2>${admin?'Sign up as Admin (Artist)':'Sign up as User'}</h2>
+    <div className="pick" style=${{marginBottom:14}}><${Button} label="User" variant=${admin?'ghost':''} onClick=${()=>nav('/signup/user')}/><${Button} label="Admin (Artist)" variant=${admin?'':'ghost'} onClick=${()=>nav('/signup/admin')}/></div>
+    <form onSubmit=${submit}>
+      <input placeholder=${admin?'Artist / studio name':'Full name'} value=${f.name} onChange=${set('name')} required/>
+      <input type="email" placeholder="Email" value=${f.email} onChange=${set('email')} required/>
+      <input type="password" placeholder="Password" value=${f.password} onChange=${set('password')} required/>
+      <input type="password" placeholder="Confirm password" value=${f.confirm} onChange=${set('confirm')} required/>
+      ${err&&html`<p className="err">${err}</p>`}
+      <${Button} type="submit" label=${admin?'Create admin account':'Create user account'}/></form>
+    <p className="mut" style=${{marginTop:12}}>Already registered? <${Link} to="/login">Login<//></p></section>`;
+};
+
+const Login=({onLogin})=>{
+  const [f,setF]=useState({email:'',password:''}),[err,setErr]=useState(''),nav=useNavigate();
+  const set=k=>e=>setF({...f,[k]:e.target.value});
+  const submit=e=>{e.preventDefault();onLogin(f.email.trim().toLowerCase(),f.password)?nav('/dashboard'):setErr('Email or password is incorrect.')};
+  return html`<section className="sec narrow"><h2>Login</h2><form onSubmit=${submit}>
+    <input type="email" placeholder="Email" value=${f.email} onChange=${set('email')} required/>
+    <input type="password" placeholder="Password" value=${f.password} onChange=${set('password')} required/>
+    ${err&&html`<p className="err">${err}</p>`}<${Button} type="submit" label="Login"/></form>
+    <p className="mut" style=${{marginTop:12}}>Demo: user@art.com or admin@art.com, password 1234.<br/>New here? <${Link} to="/signup">Sign up<//></p></section>`;
+};
+
+/* ===== DASHBOARD: protected route, different interface per role ===== */
+const Dashboard=({user,art,fn})=>{
+  if(!user)return html`<${Navigate} to="/login" replace/>`;
+  return user.role==='admin'?html`<${AdminStudio} user=${user} art=${art} fn=${fn}/>`:html`<${UserDash} user=${user} art=${art}/>`;
+};
+const Row=({a,note})=>html`<div className="wk"><div className="mini"><${ArtThumb} art=${a}/></div><div><b><${Link} to=${'/art/'+a.id}>${a.title}<//></b><p className="mut">${note}</p></div></div>`;
+const UserDash=({user,art})=>{
+  const own=art.filter(a=>a.soldTo===user.name),bids=art.filter(a=>!a.soldTo&&a.bids.some(b=>b.who===user.name));
+  return html`<section className="sec"><h2>My collection</h2>
+    <div className="stats"><div><b>${own.length}</b>Owned</div><div><b>${bids.length}</b>Active bids</div><div><b>${inr(own.reduce((s,a)=>s+top(a),0))}</b>Spent</div></div>
+    <h3>Owned</h3>${own.length?own.map(a=>html`<${Row} key=${a.id} a=${a} note=${inr(top(a))}/>`):html`<p className="mut">Nothing yet. <${Link} to="/gallery">Browse the gallery<//>.</p>`}
+    <h3 style=${{marginTop:20}}>Active bids</h3>${bids.length?bids.map(a=>html`<${Row} key=${a.id} a=${a} note=${(a.bids[a.bids.length-1].who===user.name?'You are winning at ':'Outbid, now ')+inr(top(a))}/>`):html`<p className="mut">No bids placed.</p>`}</section>`;
+};
+const AdminStudio=({user,art,fn})=>{
+  const empty={title:'',category:CATS[0],mode:'fixed',price:5000,min:3000,max:20000,rolled:null};
+  const [f,setF]=useState(empty),[img,setImg]=useState(null),[msg,setMsg]=useState({t:'',ok:false});
+  const mine=art.filter(a=>a.owner===user.email),set=k=>e=>setF({...f,[k]:e.target.value});
+  const rnd=()=>Math.round((+f.min+Math.random()*(f.max-f.min))/100)*100;
+  const pick=e=>{const file=e.target.files[0];if(!file)return;
+    if(!file.type.startsWith('image/'))return setMsg({t:'Choose an image file.'});
+    const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);setImg(c.toDataURL('image/jpeg',.82));setMsg({t:''})};im.src=r.result};r.readAsDataURL(file)};
+  const publish=e=>{e.preventDefault();if(!img)return setMsg({t:'Upload your artwork first.'});
+    let price=+f.price,mode=f.mode,r=false;
+    if(mode==='random'){if(!(+f.max>+f.min))return setMsg({t:'Highest price must be above lowest.'});price=f.rolled||rnd();r=true;mode='fixed'}
+    if(!(price>=100))return setMsg({t:'Price must be at least ₹100.'});
+    fn.upload({id:Date.now(),title:f.title.trim()||'Untitled',artist:user.name,owner:user.email,category:f.category,mode,price,rnd:r,bids:[],image:img});
+    setF(empty);setImg(null);setMsg({t:'Published. It is now on the gallery wall.',ok:true})};
+  const sold=mine.filter(a=>a.soldTo);
+  return html`<section className="sec"><h2>Admin studio</h2>
+    <div className="stats"><div><b>${mine.length}</b>Listed</div><div><b>${sold.length}</b>Sold</div><div><b>${inr(sold.reduce((s,a)=>s+top(a),0))}</b>Earned</div></div>
+    <div className="two"><form onSubmit=${publish}><h3>Upload artwork</h3>
+      <input type="file" accept="image/*" onChange=${pick} aria-label="Artwork file"/>${img&&html`<img className="thumb" src=${img} alt="Preview"/>`}
+      <input placeholder="Name your artwork (optional)" value=${f.title} onChange=${set('title')}/>
+      <select value=${f.category} onChange=${set('category')} aria-label="Category">${CATS.map(c=>html`<option key=${c}>${c}</option>`)}</select>
+      <select value=${f.mode} onChange=${set('mode')} aria-label="Pricing"><option value="fixed">Fixed price</option><option value="random">Randomize price</option><option value="bid">Ask for bids</option></select>
+      ${f.mode!=='random'&&html`<input type="number" min="100" value=${f.price} onChange=${set('price')} aria-label=${f.mode==='bid'?'Starting bid':'Price'}/>`}
+      ${f.mode==='random'&&html`<div><div className="row"><input type="number" value=${f.min} onChange=${set('min')} aria-label="Lowest"/><input type="number" value=${f.max} onChange=${set('max')} aria-label="Highest"/></div>
+        <div className="big">${f.rolled?inr(f.rolled):'₹ ?'}</div><${Button} label="Roll the price" variant="ghost" onClick=${()=>setF({...f,rolled:rnd()})}/></div>`}
+      ${msg.t&&html`<p className=${msg.ok?'ok':'err'}>${msg.t}</p>`}<${Button} type="submit" label="Publish to gallery"/></form>
+    <div><h3>My works</h3>${mine.length===0&&html`<p className="mut">Nothing listed yet.</p>`}
+      ${mine.map(a=>html`<div className="wk" key=${a.id}><div className="mini"><${ArtThumb} art=${a}/></div><div><b>${a.title}</b>
+        <p className="mut">${a.soldTo?'Sold to '+a.soldTo+' for '+inr(top(a)):a.mode==='bid'?'Auction · top '+inr(top(a))+' · '+a.bids.length+' bids':'Listed at '+inr(a.price)}</p>
+        ${!a.soldTo&&a.mode==='bid'&&a.bids.length>0&&html`<button className="sm" onClick=${()=>fn.accept(a.id)}>Accept top bid</button>`}
+        ${!a.soldTo&&html`<button className="sm" onClick=${()=>fn.remove(a.id)}>Remove</button>`}</div></div>`)}</div></div></section>`;
+};
+
+const Cart=({user,art,cart,onRemove,onCheckout})=>{
+  const nav=useNavigate(),items=cart.map(id=>art.find(a=>a.id===id)).filter(a=>a&&!a.soldTo),total=items.reduce((s,a)=>s+a.price,0);
+  const pay=()=>{if(!user)return nav('/login');onCheckout();nav('/dashboard')};
+  return html`<section className="sec narrow"><h2>Your cart</h2>${items.length===0?html`<p className="mut">Your cart is empty. <${Link} to="/gallery">Find something to collect<//>.</p>`:html`<div>
+    ${items.map(a=>html`<div className="wk" key=${a.id}><div className="mini"><${ArtThumb} art=${a}/></div><div><b>${a.title}</b><p className="mut">${inr(a.price)}</p></div><${Button} label="Remove" variant="ghost" onClick=${()=>onRemove(a.id)}/></div>`)}
+    <div className="row between"><b>Total</b><b className="price">${inr(total)}</b></div><${Button} label=${user?'Pay and collect':'Login to pay'} onClick=${pay}/></div>`}</section>`;
+};
+/* ROUTING: 404 page for path="*" */
+const NotFound=({message='We couldn’t find that page.'})=>html`<section className="sec narrow center"><div className="n404">404</div><p>${message}</p><p style=${{marginTop:14}}><${Link} className="btn" to="/">Back to home<//></p></section>`;
+
+/* ===== APP: all shared state lives here and flows down as props ===== */
+function App(){
+  const [users,setUsers]=usePersist('av2_users',SEED_USERS),[user,setUser]=usePersist('av2_user',null),[art,setArt]=usePersist('av2_art',SEED_ART);
+  const [cart,setCart]=useState([]);
+  const login=(email,pw)=>{const u=users.find(x=>x.email===email&&x.password===pw);if(u)setUser(u);return !!u};
+  const signup=u=>{if(users.some(x=>x.email===u.email))return 'exists';setUsers([...users,u]);setUser(u)};
+  const add=id=>setCart(c=>c.includes(id)?c:[...c,id]);
+  const fn={
+    upload:a=>setArt(l=>[a,...l]),
+    accept:id=>setArt(l=>l.map(a=>a.id===id?{...a,soldTo:a.bids[a.bids.length-1].who}:a)),
+    remove:id=>setArt(l=>l.filter(a=>a.id!==id))};
+  const placeBid=(id,amt)=>setArt(l=>l.map(a=>a.id===id&&amt>(a.bids.length?top(a):a.price-1)?{...a,bids:[...a.bids,{who:user.name,amt}]}:a));
+  const theme=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+  return html`<${MemoryRouter}><${Navbar} user=${user} cartCount=${cart.length} onTheme=${theme} onLogout=${()=>{setUser(null);setCart([])}}/>
+    <${Routes}>
+      <${Route} path="/" element=${html`<${Home} user=${user} art=${art} onAdd=${add}/>`}/>
+      <${Route} path="/gallery" element=${html`<${Gallery} art=${art} onAdd=${add}/>`}/>
+      <${Route} path="/art/:id" element=${html`<${ArtDetails} art=${art} user=${user} onAdd=${add} onBid=${placeBid}/>`}/>
+      <${Route} path="/signup" element=${html`<${SignupChoice}/>`}/>
+      <${Route} path="/signup/:role" element=${html`<${Signup} onSignup=${signup}/>`}/>
+      <${Route} path="/login" element=${html`<${Login} onLogin=${login}/>`}/>
+      <${Route} path="/dashboard" element=${html`<${Dashboard} user=${user} art=${art} fn=${fn}/>`}/>
+      <${Route} path="/cart" element=${html`<${Cart} user=${user} art=${art} cart=${cart} onRemove=${id=>setCart(c=>c.filter(x=>x!==id))} onCheckout=${()=>{setArt(l=>l.map(a=>cart.includes(a.id)?{...a,soldTo:user.name}:a));setCart([])}}/>`}/>
+      <${Route} path="*" element=${html`<${NotFound}/>`}/>
+    <//><footer>ArtVista · original art, collected and sold.</footer><//>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script></body></html>
